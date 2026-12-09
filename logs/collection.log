@@ -1,1 +1,7 @@
 2026-12-09T16:59:44.975369+08:00 | LIVE SUCCESS | run_id=53136e03f1644222a1eca70b139cff92 | parking_rows=2020 | weather_rows=1
+2026-12-09T17:06:03.539448+08:00 | BACKFILL START | days=1 | start=2026-12-08 | end=2026-12-08
+2026-12-09T17:06:14.280111+08:00 | METADATA SUCCESS | rows=2276 | file=data/raw/metadata/hdb_carpark_info.csv
+2026-12-09T17:06:14.440745+08:00 | WEATHER BACKFILL SUCCESS | date=20261208 | rows=24 | unique_hours=24
+2026-12-09T17:06:15.353551+08:00 | SNAPSHOT FAILED | requested_at=2026-12-08T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:09:23.539413+08:00 | CARPARK BACKFILL PARTIAL | date=20261208 | snapshots=47/48 | parking_rows=95106 | missing_snapshots=1
+2026-12-09T17:09:23.564464+08:00 | BACKFILL INCOMPLETE | days=1 | total_parking_rows=95106
