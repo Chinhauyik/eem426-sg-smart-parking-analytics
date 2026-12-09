@@ -20,6 +20,7 @@ from common import (
     now_sgt,
 )
 
+
 # ==========================================
 # CONFIGURATION
 # ==========================================
@@ -31,6 +32,7 @@ DAYS_TO_FETCH = int(
 STEP_MINUTES = 30
 REQUEST_DELAY = 2.0
 EXPECTED_SNAPS = 1440 // STEP_MINUTES
+MIN_COMPLETION_RATE = 0.95
 
 if not 1 <= DAYS_TO_FETCH <= 30:
     raise ValueError("Days must be between 1 and 30")
@@ -44,6 +46,11 @@ def collect_metadata():
 
     output = Path(
         "data/raw/metadata/hdb_carpark_info.csv"
+    )
+
+    output.parent.mkdir(
+        parents=True,
+        exist_ok=True
     )
 
     if output.exists():
@@ -188,7 +195,6 @@ def collect_weather(start_date, end_date):
         records_by_day.setdefault(day, []).append(record)
 
     complete = True
-
     current_date = start_date
 
     while current_date <= end_date:
@@ -208,9 +214,11 @@ def collect_weather(start_date, end_date):
 
         if len(unique_hours) == 24 and len(records) == 24:
             status = "SUCCESS"
+
         elif records:
             status = "PARTIAL"
             complete = False
+
         else:
             status = "FAILED"
             complete = False
@@ -246,8 +254,8 @@ def collect_carpark_day(day_start):
     records = []
     completed = set()
 
-    # Load previously collected snapshots.
-    # This allows incomplete days to be repaired.
+    # Load existing historical records.
+    # Only missing snapshots will be requested again.
 
     if output.exists():
 
@@ -266,6 +274,8 @@ def collect_carpark_day(day_start):
 
     failed_snapshots = []
 
+    # Request one snapshot every 30 minutes.
+
     for minute in range(
         0, 1440, STEP_MINUTES
     ):
@@ -275,6 +285,8 @@ def collect_carpark_day(day_start):
         )
 
         requested_at = snap_dt.isoformat()
+
+        # Skip previously collected snapshots.
 
         if requested_at in completed:
             continue
@@ -346,24 +358,37 @@ def collect_carpark_day(day_start):
 
         time.sleep(REQUEST_DELAY)
 
+    # Save historical records.
+
     if records:
         save_jsonl_gz(output, records)
 
+    # Calculate snapshot completeness.
+
     ok_snaps = len(completed)
+    completion_rate = ok_snaps / EXPECTED_SNAPS
 
     if ok_snaps == EXPECTED_SNAPS:
         status = "SUCCESS"
+
+    elif completion_rate >= MIN_COMPLETION_RATE:
+        status = "ACCEPTABLE"
+
     elif ok_snaps > 0:
         status = "PARTIAL"
+
     else:
         status = "FAILED"
+
+    # Record collection results.
 
     write_log(
         f"CARPARK BACKFILL {status} | "
         f"date={day} | "
         f"snapshots={ok_snaps}/{EXPECTED_SNAPS} | "
+        f"completion_rate={completion_rate:.2%} | "
         f"parking_rows={len(records)} | "
-        f"missing_snapshots={len(failed_snapshots)}"
+        f"missing_snapshots={EXPECTED_SNAPS - ok_snaps}"
     )
 
     return len(records), status
@@ -397,8 +422,12 @@ def main():
 
     all_success = True
 
-    # Metadata
+    # --------------------------------------
+    # Collect metadata
+    # --------------------------------------
+
     try:
+
         collect_metadata()
 
     except Exception as error:
@@ -409,7 +438,10 @@ def main():
             f"METADATA FAILED | error={error}"
         )
 
-    # Weather
+    # --------------------------------------
+    # Collect historical weather
+    # --------------------------------------
+
     try:
 
         weather_success = collect_weather(
@@ -428,8 +460,12 @@ def main():
             f"WEATHER BACKFILL FAILED | error={error}"
         )
 
-    # Carpark availability
+    # --------------------------------------
+    # Collect historical carpark availability
+    # --------------------------------------
+
     total_rows = 0
+    has_acceptable_gaps = False
 
     for d in range(DAYS_TO_FETCH):
 
@@ -439,12 +475,24 @@ def main():
 
         total_rows += rows
 
-        if status != "SUCCESS":
+        if status == "ACCEPTABLE":
+            has_acceptable_gaps = True
+
+        elif status != "SUCCESS":
             all_success = False
 
-    final_status = (
-        "SUCCESS" if all_success else "INCOMPLETE"
-    )
+    # --------------------------------------
+    # Determine final collection status
+    # --------------------------------------
+
+    if not all_success:
+        final_status = "INCOMPLETE"
+
+    elif has_acceptable_gaps:
+        final_status = "SUCCESS_WITH_GAPS"
+
+    else:
+        final_status = "SUCCESS"
 
     write_log(
         f"BACKFILL {final_status} | "
@@ -452,9 +500,17 @@ def main():
         f"total_parking_rows={total_rows}"
     )
 
+    # Fail workflow only when collection
+    # does not meet the required threshold.
+
     if not all_success:
         raise SystemExit(1)
 
 
+# ==========================================
+# START PROGRAM
+# ==========================================
+
 if __name__ == "__main__":
     main()
+
