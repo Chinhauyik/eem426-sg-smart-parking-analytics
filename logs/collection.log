@@ -59,3 +59,4 @@
 2026-12-09T18:10:53.373252+08:00 | SNAPSHOT FAILED | requested_at=2026-12-08T00:00:00+08:00 | error=No API items returned
 2026-12-09T18:10:56.555787+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261208 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95106 | missing_snapshots=1
 2026-12-09T18:10:56.617194+08:00 | BACKFILL SUCCESS_WITH_GAPS | days=14 | total_parking_rows=1331259
+2026-12-09T18:27:24.305930+08:00 | LIVE SUCCESS | run_id=842359f94dee4094a36957df0865a00b | parking_rows=2028 | weather_rows=1
