@@ -15,3 +15,47 @@
 2026-12-09T17:26:34.066732+08:00 | SNAPSHOT FAILED | requested_at=2026-12-08T00:00:00+08:00 | error=No API items returned
 2026-12-09T17:26:37.248054+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261208 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95106 | missing_snapshots=1
 2026-12-09T17:26:37.312280+08:00 | BACKFILL SUCCESS_WITH_GAPS | days=1 | total_parking_rows=95106
+2026-12-09T17:30:07.796868+08:00 | BACKFILL START | days=14 | start=2026-11-25 | end=2026-12-08
+2026-12-09T17:30:08.026282+08:00 | WEATHER BACKFILL SUCCESS | date=20261125 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.027081+08:00 | WEATHER BACKFILL SUCCESS | date=20261126 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.027809+08:00 | WEATHER BACKFILL SUCCESS | date=20261127 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.028511+08:00 | WEATHER BACKFILL SUCCESS | date=20261128 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.029127+08:00 | WEATHER BACKFILL SUCCESS | date=20261129 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.029775+08:00 | WEATHER BACKFILL SUCCESS | date=20261130 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.030489+08:00 | WEATHER BACKFILL SUCCESS | date=20261201 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.031189+08:00 | WEATHER BACKFILL SUCCESS | date=20261202 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.031871+08:00 | WEATHER BACKFILL SUCCESS | date=20261203 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.032579+08:00 | WEATHER BACKFILL SUCCESS | date=20261204 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.033242+08:00 | WEATHER BACKFILL SUCCESS | date=20261205 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.033911+08:00 | WEATHER BACKFILL SUCCESS | date=20261206 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.034556+08:00 | WEATHER BACKFILL SUCCESS | date=20261207 | rows=24 | unique_hours=24
+2026-12-09T17:30:08.035294+08:00 | WEATHER BACKFILL SUCCESS | date=20261208 | rows=24 | unique_hours=24
+2026-12-09T17:30:09.105823+08:00 | SNAPSHOT FAILED | requested_at=2026-11-25T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:33:14.549262+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261125 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95093 | missing_snapshots=1
+2026-12-09T17:33:14.896544+08:00 | SNAPSHOT FAILED | requested_at=2026-11-26T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:36:06.626010+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261126 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95054 | missing_snapshots=1
+2026-12-09T17:36:08.469349+08:00 | SNAPSHOT FAILED | requested_at=2026-11-27T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:38:37.597224+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261127 | snapshots=47/48 | completion_rate=97.92% | parking_rows=94993 | missing_snapshots=1
+2026-12-09T17:38:37.906767+08:00 | SNAPSHOT FAILED | requested_at=2026-11-28T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:41:42.237956+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261128 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95047 | missing_snapshots=1
+2026-12-09T17:41:42.601108+08:00 | SNAPSHOT FAILED | requested_at=2026-11-29T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:45:12.459519+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261129 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95037 | missing_snapshots=1
+2026-12-09T17:45:12.747494+08:00 | SNAPSHOT FAILED | requested_at=2026-11-30T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:47:50.903313+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261130 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95154 | missing_snapshots=1
+2026-12-09T17:47:51.241878+08:00 | SNAPSHOT FAILED | requested_at=2026-12-01T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:50:52.984298+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261201 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95176 | missing_snapshots=1
+2026-12-09T17:50:53.297608+08:00 | SNAPSHOT FAILED | requested_at=2026-12-02T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:55:21.360066+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261202 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95141 | missing_snapshots=1
+2026-12-09T17:55:21.669438+08:00 | SNAPSHOT FAILED | requested_at=2026-12-03T00:00:00+08:00 | error=No API items returned
+2026-12-09T17:58:18.981874+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261203 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95082 | missing_snapshots=1
+2026-12-09T17:58:19.317120+08:00 | SNAPSHOT FAILED | requested_at=2026-12-04T00:00:00+08:00 | error=No API items returned
+2026-12-09T18:01:10.128043+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261204 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95077 | missing_snapshots=1
+2026-12-09T18:01:10.536356+08:00 | SNAPSHOT FAILED | requested_at=2026-12-05T00:00:00+08:00 | error=No API items returned
+2026-12-09T18:03:41.619623+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261205 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95079 | missing_snapshots=1
+2026-12-09T18:03:42.587281+08:00 | SNAPSHOT FAILED | requested_at=2026-12-06T00:00:00+08:00 | error=No API items returned
+2026-12-09T18:07:52.655044+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261206 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95085 | missing_snapshots=1
+2026-12-09T18:07:52.965585+08:00 | SNAPSHOT FAILED | requested_at=2026-12-07T00:00:00+08:00 | error=No API items returned
+2026-12-09T18:10:52.554945+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261207 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95135 | missing_snapshots=1
+2026-12-09T18:10:53.373252+08:00 | SNAPSHOT FAILED | requested_at=2026-12-08T00:00:00+08:00 | error=No API items returned
+2026-12-09T18:10:56.555787+08:00 | CARPARK BACKFILL ACCEPTABLE | date=20261208 | snapshots=47/48 | completion_rate=97.92% | parking_rows=95106 | missing_snapshots=1
+2026-12-09T18:10:56.617194+08:00 | BACKFILL SUCCESS_WITH_GAPS | days=14 | total_parking_rows=1331259
