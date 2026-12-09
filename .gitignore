@@ -243,3 +243,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Keep collection logs for EEM426 assessment
+!logs/
+!logs/collection.log
+
