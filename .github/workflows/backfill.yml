@@ -1,0 +1,79 @@
+
+name: Historical SG Carpark and Weather Backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Number of past days to collect (1-30)"
+        required: true
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sg-carpark-repo-write
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    env:
+      DAYS_TO_FETCH: ${{ inputs.days }}
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run historical backfill
+        run: python backfill.py
+
+      - name: Display collection summary
+        if: always()
+        run: |
+          if [ -f logs/collection.log ]; then
+            tail -n 20 logs/collection.log
+          fi
+
+          if [ -d data/ ]; then
+            du -sh data/
+          fi
+
+      - name: Commit collected data and logs
+        if: always()
+        run: |
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+
+          if [ -d data/ ]; then
+            git add -A -- data/
+          fi
+
+          if [ -d logs/ ]; then
+            git add -A -- logs/
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No new data"
+            exit 0
+          fi
+
+          git commit -m "Historical backfill ($DAYS_TO_FETCH days)"
+
+          git pull --rebase
+          git push
