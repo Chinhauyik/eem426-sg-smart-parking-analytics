@@ -265,3 +265,4 @@
 2026-12-13T23:30:38.383790+08:00 | LIVE SUCCESS | run_id=5c4794f2e39a42168ec87d284ec85576 | parking_rows=2025 | weather_rows=1
 2026-12-14T00:00:37.100271+08:00 | CARPARK FAILED | 001d775b3c7a4da1934ae88060dca1a0 | No API items returned
 2026-12-14T00:00:37.100425+08:00 | LIVE PARTIAL | run_id=001d775b3c7a4da1934ae88060dca1a0 | parking_rows=0 | weather_rows=1
+2026-12-14T00:30:29.950981+08:00 | LIVE SUCCESS | run_id=af1e0704cfa743e0900a3285f2e20fdd | parking_rows=2025 | weather_rows=1
