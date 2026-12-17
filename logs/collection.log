@@ -455,3 +455,5 @@
 2026-12-17T22:30:34.918583+08:00 | LIVE SUCCESS | run_id=3e85731a9ed5440fa9c2381b613a4120 | parking_rows=2025 | weather_rows=1
 2026-12-17T23:00:37.672148+08:00 | LIVE SUCCESS | run_id=82d5c2344f584f608f3242f0f1817c83 | parking_rows=2024 | weather_rows=1
 2026-12-17T23:30:32.557092+08:00 | LIVE SUCCESS | run_id=33e9569e9e734d8895f72d804bb31b8d | parking_rows=2017 | weather_rows=1
+2026-12-18T00:00:35.547385+08:00 | CARPARK FAILED | 6e21e8e328cc44e89a6b57a3cfcf82bf | No API items returned
+2026-12-18T00:00:35.547445+08:00 | LIVE PARTIAL | run_id=6e21e8e328cc44e89a6b57a3cfcf82bf | parking_rows=0 | weather_rows=1
