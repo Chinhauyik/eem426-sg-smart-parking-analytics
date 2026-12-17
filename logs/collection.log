@@ -459,3 +459,4 @@
 2026-12-18T00:00:35.547445+08:00 | LIVE PARTIAL | run_id=6e21e8e328cc44e89a6b57a3cfcf82bf | parking_rows=0 | weather_rows=1
 2026-12-18T00:30:37.841331+08:00 | LIVE SUCCESS | run_id=6636c2978bfc480d89634944eb1b87ef | parking_rows=2025 | weather_rows=1
 2026-12-18T01:00:37.757699+08:00 | LIVE SUCCESS | run_id=5893662bc6ea4c2eaec24de2aacc271f | parking_rows=2027 | weather_rows=1
+2026-12-18T01:30:36.466616+08:00 | LIVE SUCCESS | run_id=86377137ce734f468c7b4c3e87c2bf16 | parking_rows=2021 | weather_rows=1
