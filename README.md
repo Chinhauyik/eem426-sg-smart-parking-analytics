@@ -32,6 +32,20 @@ The analysis window is 25 November to 21 December 2026, inclusive, in Singapore 
 
 **Velocity** is the number of live parking rows divided by elapsed hours between the first and last live parking collection timestamps. The denominator includes gaps. Historical rows, metadata and weather rows are excluded from the parking arrival rate. A scheduled frequency of two runs per hour does not guarantee two successful snapshots.
 
+### Raw data snapshot
+
+Cells 2.2, 5.7, 7.1 and 7.3 of the Colab notebook report the following results for [dataset revision f549ce8](https://github.com/Chinhauyik/eem426-sg-smart-parking-analytics/tree/f549ce8dcc6bbbad757e4c43b4a9326339a28fb8).
+
+| Source | Parking records | Weather records |
+| --- | ---: | ---: |
+| Historical backfill | 1,331,259 | 336 |
+| Live collection | 1,155,383 | 580 |
+| **Total** | **2,486,642** | **916** |
+
+The metadata file contains 2,276 carpark records. These counts precede cleaning. Cell 12.2 checks whether the cleaned parking dataset reaches the project target of one million observations.
+
+Live parking collection ran from 9 December 2026 at 16:53:00 to 21 December 2026 at 23:30:39 Singapore time. The average arrival rate was **3,921.5 live parking records per hour**. Of 591 half-hour slots between the first and last observed slots, 570 contained parking records and 21 were missing (96.45% coverage). A slot can contain more than one run.
+
 ## Repository guide
 
 | Path | Purpose |
@@ -65,10 +79,11 @@ The notebook compares alert policies using an illustrative penalty of two units 
 ## Reproducing the analysis
 
 1. Open the group’s `EEM426_G03_Master_Notebook.ipynb` in Google Colab. The notebook is distributed separately with the project submission.
-2. Start a fresh runtime. Keep `FINAL_EVALUATION = False` in Section 1.9 for development. Section 2 retrieves the repository and records the Git commit. Compare its ID with the reported dataset revision before reproducing results.
-3. Run the cells in order. Check the source counts and live arrival rate in Sections 5–7, the joins in 10B, and the label and split audits in 20B–20D. Existing data are sufficient to run these steps. Leave automated collection disabled.
-4. Review validation results in Sections 21–23. Once the model choices and thresholds are fixed, enable final evaluation for a single held-out run. Use the same dataset revision.
-5. Save the processed Parquet tables, split manifest, cleaning summary, data dictionary, figures, both Spark PipelineModels and the alert threshold file from `/content/eem426_outputs/` before disconnecting.
+2. Start a fresh runtime. Keep `FINAL_EVALUATION = False` in Cell 1.9 for development. Section 2 retrieves the repository and records the Git commit. Compare its ID with the reported dataset revision before reproducing results.
+3. Run the cells in order. Check the source counts and live arrival rate in Sections 5–7. Review cleaning in Section 11, the parking and weather joins in Cell 12.1 and the cleaned count in Cell 12.2. Leave automated collection disabled.
+4. Check the forecast targets in Section 24, the chronological splits in Section 25 and the exported datasets in Section 26.
+5. Compare the regression and classification models with persistence in Sections 27–29. Once the models and alert threshold are fixed, set `FINAL_EVALUATION = True` in Cell 1.9 for one final held-out evaluation using the same data.
+6. Review the findings, five Vs and output checks in Sections 30–32. Save the processed Parquet tables, split manifest, cleaning summary, data dictionary, figures, both Spark PipelineModels and the alert threshold file from `/content/eem426_outputs/` before disconnecting.
 
 To inspect the collection snapshot locally, run the following commands.
 
